@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Play>https://hanasdesk.github.io/hanas-desk/hanas-desk-voicemail-greeting.mp3</Play>
+  <Record maxLength="120" playBeep="true" finishOnKey="#" action="https://hanasdesk.github.io/hanas-desk/voicemail-done.xml" method="GET" />
+  <Say voice="alice">We did not receive a message. Goodbye.</Say>
+  <Hangup />
+</Response>
