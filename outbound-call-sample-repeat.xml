@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hana's Desk OUTBOUND call script - SAMPLE REPEAT file (fictional, do not call).
+  Pair of outbound-call-sample.xml: replays the message, offers the replay
+  choice again (Gather points at itself), then falls through to Record.
+-->
+<Response>
+  <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-sample-message.mp3</Play>
+  <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/outbound-call-sample-repeat.xml" method="GET">
+    <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+  </Gather>
+  <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
+  <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
+  <Hangup />
+</Response>
