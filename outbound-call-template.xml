@@ -2,28 +2,60 @@
 <!--
   Hana's Desk OUTBOUND call script - TEMPLATE (do not point a call at this file directly).
 
-  How a per-call script is made:
-  1. Copy this file and replace the three placeholders:
-       {{RECIPIENT_NAME}}  - who is being called, e.g. "Mr. Renfro" (or "there" for no name)
-       {{MESSAGE}}         - the message to deliver, in plain spoken sentences
-       {{QUESTIONS}}       - the question(s) to ask, in plain spoken sentences
-                             (leave the sentence out entirely if the call is message-only;
-                             the Record step below still captures any reply)
-  2. Save the filled copy as outbound-call-<yyyymmdd>-<short-slug>.xml in this folder.
-  3. Upload that file to the hanasdesk/hanas-desk GitHub repo (GitHub Pages), and
-     verify its URL loads: https://hanasdesk.github.io/hanas-desk/<filename>
-  4. Place the call with that URL as the Url parameter (see the outbound-calling
-     section of ~/memory/topics/hanas-desk-twilio.md).
+  How a per-call script is made (TWO files per call):
+  1. Record the spoken parts in Hana's OWN voice (spoken_audio, same method as the
+     voicemail greeting) - NEVER Twilio's stock "alice" TTS; Paul and family heard
+     it 2027-01-01 and called it a cheap robot. Save the MP3s in this folder:
+       <slug>-intro.mp3     - greeting + AI disclosure + recording notice
+       <slug>-message.mp3   - the message, then the question(s)
+     Names are pronounced by Hana herself in the recording (Marcely = "Marcelli",
+     mar-SELL-ee), so no phonetic spelling tricks are needed in the XML.
+     Fallback only, if recording is impossible: <Say voice="alice"> with the
+     {{MESSAGE_TEXT}} / {{QUESTIONS_TEXT}} placeholders, names spelled phonetically.
+  2. Copy this template twice and replace the placeholders:
+       {{RECIPIENT_NAME}}   - who is being called, e.g. "Mr. Renfro"
+       {{SLUG}}             - this call's file slug, e.g. outbound-call-20270102-renfro
+       {{INTRO_AUDIO}}      - full GitHub Pages URL of the intro MP3
+       {{MESSAGE_AUDIO}}    - full GitHub Pages URL of the message MP3
+     Main file:  <slug>.xml         (intro, message, replay offer, Record)
+     Repeat file: <slug>-repeat.xml (message replay, replay offer again, Record)
+     Build the repeat file from the REPEAT FILE section at the bottom of this file.
+  3. Upload BOTH XMLs and BOTH MP3s to the hanasdesk/hanas-desk GitHub repo and
+     verify every URL loads under https://hanasdesk.github.io/hanas-desk/
+  4. Place the call with the MAIN file's URL as the Url parameter (see the
+     outbound-calling section of ~/memory/topics/hanas-desk-twilio.md).
 
-  Pattern mirrors voicemail.xml (2026-12-31): static TwiML on GitHub Pages, GET method.
+  REPLAY (standard since 2027-01-01, Paul's direction): after the message, the
+  caller hears "press 1 to hear the message again." The <Gather> listens for one
+  digit: any keypress jumps to the repeat file, which replays the message and
+  offers the same choice again (its Gather points at itself, so they can replay
+  as many times as they press it). No keypress = the Gather times out and the
+  script falls through to the Record step. Static TwiML cannot branch on WHICH
+  digit was pressed, so any key means "replay" - the prompt says exactly that.
+
   Recording: transcribe is explicitly "false" - Twilio transcription is NOT used.
   Hana pulls the recording afterwards and transcribes it herself.
 -->
 <Response>
-  <Say voice="alice">Hello {{RECIPIENT_NAME}}, this is Hana Morgan, an AI assistant calling from Hana's Desk for Paul Marshall, Peggs-Renfro, LSO / Maintenance Engineer. This call is being recorded, and a transcript will be provided to Paul.</Say>
-  <Say voice="alice">{{MESSAGE}}</Say>
-  <Say voice="alice">{{QUESTIONS}} Please give your answer after the beep, and press the pound key when you are finished.</Say>
+  <Play>{{INTRO_AUDIO}}</Play>
+  <Play>{{MESSAGE_AUDIO}}</Play>
+  <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/{{SLUG}}-repeat.xml" method="GET">
+    <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+  </Gather>
   <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
   <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
   <Hangup />
 </Response>
+
+<!--
+  REPEAT FILE - save as {{SLUG}}-repeat.xml, same placeholders:
+  <Response>
+    <Play>{{MESSAGE_AUDIO}}</Play>
+    <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/{{SLUG}}-repeat.xml" method="GET">
+      <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+    </Gather>
+    <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
+    <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
+    <Hangup />
+  </Response>
+-->
