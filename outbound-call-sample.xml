@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Hana's Desk OUTBOUND call script - SAMPLE ONLY (fictional recipient, do not call).
-  Generated from outbound-call-template.xml to show a filled-in script.
-  Recording: transcribe="false" - Hana transcribes recordings herself.
+  Generated from outbound-call-template.xml to show a filled-in MAIN script.
+  Its pair is outbound-call-sample-repeat.xml. Spoken parts are MP3s recorded in
+  Hana's own voice (URLs below are illustrative). Recording: transcribe="false" -
+  Hana transcribes recordings herself.
 -->
 <Response>
-  <Say voice="alice">Hello, this is Hana Morgan, an AI assistant calling from Hana's Desk for Paul Marshall, Peggs-Renfro, LSO / Maintenance Engineer. This call is being recorded, and a transcript will be provided to Paul.</Say>
-  <Say voice="alice">I am calling to confirm the delivery time for the parts order Paul placed earlier this week.</Say>
-  <Say voice="alice">Could you please confirm the day and time the delivery will arrive, and let us know if anything on the order is back-ordered? Please give your answer after the beep, and press the pound key when you are finished.</Say>
+  <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-sample-intro.mp3</Play>
+  <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-sample-message.mp3</Play>
+  <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/outbound-call-sample-repeat.xml" method="GET">
+    <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+  </Gather>
   <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
   <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
   <Hangup />
