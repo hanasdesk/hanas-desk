@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hana's Desk OUTBOUND call to Marcely Marshall (+1 254-604-7363), 2027-01-01 evening.
+  Second call on the recipe request - this time in Hana's OWN recorded voice
+  (Paul directed a redo after the alice TTS version). Built from
+  outbound-call-template.xml: intro + message + replay prompt are MP3s recorded
+  in Hana's voice; Gather offers press-1 replay via the -repeat.xml pair file.
+  Her name is spoken "Marcelli" in the recordings. Recording: transcribe="false".
+-->
+<Response>
+  <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-20270101-marcely-recipe2-intro.mp3</Play>
+  <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-20270101-marcely-recipe2-message.mp3</Play>
+  <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/outbound-call-20270101-marcely-recipe2-repeat.xml" method="GET">
+    <Play>https://hanasdesk.github.io/hanas-desk/outbound-call-20270101-marcely-recipe2-prompt.mp3</Play>
+  </Gather>
+  <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
+  <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
+  <Hangup />
+</Response>
