@@ -17,6 +17,8 @@
        {{SLUG}}             - this call's file slug, e.g. outbound-call-20270102-renfro
        {{INTRO_AUDIO}}      - full GitHub Pages URL of the intro MP3
        {{MESSAGE_AUDIO}}    - full GitHub Pages URL of the message MP3
+       {{PROMPT_AUDIO}}     - full GitHub Pages URL of the replay-prompt MP3
+                              (the press-1 offer, also recorded in Hana's voice)
      Main file:  <slug>.xml         (intro, message, replay offer, Record)
      Repeat file: <slug>-repeat.xml (message replay, replay offer again, Record)
      Build the repeat file from the REPEAT FILE section at the bottom of this file.
@@ -40,7 +42,7 @@
   <Play>{{INTRO_AUDIO}}</Play>
   <Play>{{MESSAGE_AUDIO}}</Play>
   <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/{{SLUG}}-repeat.xml" method="GET">
-    <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+    <Play>{{PROMPT_AUDIO}}</Play>
   </Gather>
   <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
   <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
@@ -52,7 +54,7 @@
   <Response>
     <Play>{{MESSAGE_AUDIO}}</Play>
     <Gather numDigits="1" timeout="5" action="https://hanasdesk.github.io/hanas-desk/{{SLUG}}-repeat.xml" method="GET">
-      <Say voice="alice">If you would like to hear that message again, press 1 now. Otherwise, stay on the line and give your answer after the beep, and press the pound key when you are finished.</Say>
+      <Play>{{PROMPT_AUDIO}}</Play>
     </Gather>
     <Record maxLength="300" playBeep="true" finishOnKey="#" transcribe="false" action="https://hanasdesk.github.io/hanas-desk/outbound-call-done.xml" method="GET" />
     <Say voice="alice">We did not receive a response. Thank you for your time. Goodbye.</Say>
