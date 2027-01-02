@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="alice">Thank you. Your response has been recorded, and Hana will pass it to Paul Marshall. Goodbye.</Say>
+  <Hangup />
+</Response>
